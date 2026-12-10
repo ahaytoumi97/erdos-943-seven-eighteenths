@@ -1,0 +1,77 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4.
+version: "v0.4"
+
+project:
+  name: "Sums of two powerful numbers: r(n) << n^(7/18 + epsilon) (towards Erdős Problem 943)"
+  description: >-
+    A Lean 4 proof that for every epsilon > 0 the number r(n) of ordered pairs (a, b) of powerful
+    numbers with a + b = n is O(n^(7/18 + epsilon)). The trivial bound is O(n^(1/2)). Erdős
+    Problem 943 asks whether r(n) = n^(o(1)); this weaker bound does not solve it. The proof writes
+    each powerful number as x^2 y^3 with y squarefree, bounds the solutions for a fixed pair
+    (y_1, y_2) by a divisor bound, and counts the pairs that occur: a hyperbola split, a reduction to
+    primitive pairs, a product trick for the congruence x^2 y^3 = a modulo c^3, and a finite Fourier
+    completion modulo c^3 with Gauss sums bounded by differencing.
+  authors:
+    - "Adam Haytoumi"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Adam Haytoumi"
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11N25", "11D45", "11P99"]
+
+sources:
+  - title: "The bound r(n) << n^(7/18 + epsilon) for sums of two powerful numbers"
+    type: original-proof
+    relationship: other
+    location: "https://github.com/ahaytoumi97/erdos-943-seven-eighteenths"
+    note: "The Lean development is the proof. There is no written paper."
+  - title: "Erdős Problem #943"
+    authors:
+      - "Thomas F. Bloom"
+    type: web page
+    location: "https://www.erdosproblems.com/943"
+    relationship: background
+    note: "States the problem of Erdős [Er76d]: is 1_A * 1_A(n) = n^(o(1)) for the powerful numbers A? It remains open."
+  - title: "Forum thread of Erdős Problem #943: the bound r(n) << n^(2/5 + epsilon)"
+    authors:
+      - "Przemek Chojecki"
+    type: web post
+    location: "https://www.erdosproblems.com/forum/thread/943"
+    relationship: background
+    note: "Earlier unconditional bound with exponent 2/5, posted on 18 March 2026. The exponent 7/18 improves it."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/tree/fc4acdfc6e94637dcd55e7067329bef24859ec82"
+    relationship: other
+    note: >-
+      States Erdős Problem 943 as Erdos943.erdos_943. The definitions of the Challenge
+      (Set.indicatorOne, AdditiveCombinatorics.sumConv, AdditiveCombinatorics.sumRep, Nat.Full,
+      Nat.Powerful) and the lemma AdditiveCombinatorics.sumRep_def are verbatim copies from
+      FormalConjecturesForMathlib at this commit.
+
+status:
+  scope: >-
+    The theorem holds for every epsilon > 0 with a non-explicit constant. Nat.Powerful holds for 0,
+    so r(n) counts (0, n) and (n, 0) when n is powerful; this changes r(n) by at most 2. Erdős
+    Problem 943 itself is not formalized as solved.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude (Anthropic)"]
+      framework: "Claude Code"
+      tool_setup: "Claude agents in Claude Code found the proof, wrote the Lean development and ported it to Lean v4.36.0."
+  notes: "Adam Haytoumi directed the work. AI agents wrote the mathematics and the Lean code."
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    The Lean kernel checked the proof. AI agents audited the statement and ran the soundness
+    checks: build, source scan, axiom report, Comparator, con-ron, NanoDa and leanchecker. No
+    independent human mathematical review.
