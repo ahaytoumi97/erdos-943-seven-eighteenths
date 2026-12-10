@@ -86,27 +86,56 @@ $X = n^{1/4}$.
    most $2 \sqrt{n / B}$ points $(x, y)$ with $y > B$ and $x^2 y^3 \le n$. So at most
    $2 B_0 B + 4 \sqrt{n / B} \le 8 n^{7/18}$ active pairs lie outside the box
    $B_0 < y_1, y_2 \le B$.
-2. **Primitive divisor reduction.** A pair is active for $n$ iff it is $(g y_1', g y_2')$ for a
-   *primitive* pair $(y_1', y_2')$ of $n / (d^2 g^3)$. Primitive means that
-   $\gcd(y_1', y_2') = 1$ and that some solution has $\gcd(x_1', x_2') = 1$. There are at most
-   $d(n)^2 = n^{o(1)}$ choices of $(d, g)$, so it suffices to count primitive pairs.
-3. **Product trick.** A primitive pair in the box with $y_1 \le y_2 = c$ gives a point
-   $(x_1, y_1)$ with $x_1 \le X$, $y_1 \le c$ and $x_1^2 y_1^3 \equiv n \pmod{c^3}$. After
-   removing $g = \gcd(c, n)$ and the primes $2, 3, 5$, it is a solution of
-   $x^2 y^3 \equiv a \pmod{m^3}$ with $m = c / \gcd(c, 30 n)$ and a unit $a$. The box is too
-   small to complete the sum. But if $(x, y)$ and $(x', y')$ are solutions, then
-   $(x x', y y')$ is a solution of $u^2 v^3 \equiv a^2$ in the squared box. So the square of the
-   count is at most a divisor bound times the count in the squared box, and Step 4 applies to
-   the squared box.
+2. **Primitive divisor reduction.** A pair is active for $n$ iff it is $(g y_1', g y_2')$ for
+   some $d > 0$, some $g$ and some *primitive* pair $(y_1', y_2')$ of $n / (d^2 g^3)$, where
+   $d^2 g^3 \mid n$ and $g$ is squarefree and coprime to $y_1' y_2'$. Primitive means that
+   $\gcd(y_1', y_2') = 1$ and that some solution has $\gcd(x_1', x_2') = 1$. The count uses
+   only the forward direction. For a solution $(x_1, x_2)$ of an active pair, take
+   $g = \gcd(y_1, y_2)$ and $d = \gcd(x_1, x_2)$. Then $(y_1 / g, y_2 / g)$ is a primitive pair
+   of $n / (d^2 g^3)$, with the solution $(x_1 / d, x_2 / d)$. Since $d$ and $g$ divide $n$,
+   there are at most $d(n)^2 = n^{o(1)}$ choices of $(d, g)$. So it suffices to count
+   primitive pairs.
+3. **Product trick.** A primitive pair in the box with $y_1 \le y_2 = c$ gives a primitive
+   solution with $y_1 \le c$. Let $F$ be the number of these solutions on the surface
+   $y_2 = c$. Since $y_1, y_2 > B_0$, they have $x_1, x_2 \le X$. They satisfy
+   $x_1^2 y_1^3 \equiv n \pmod{c^3}$. Let $g = \gcd(c, n)$ and $m = c / \gcd(c, 30 n)$. Then
+   $m$ is squarefree and coprime to $30$, $n$ and $g$. Also $c \le 30 g m$, because
+   $\gcd(c, 30 n) \le 30 g$. Since $c$ is squarefree and coprime to $y_1$, the congruence gives
+   $g = \gcd(c, x_1)$, so $g$ divides $x_1$. The map $(x_1, y_1) \mapsto (x_1 / g, y_1)$ sends
+   each solution to a solution of $x^2 y^3 \equiv a \pmod{m^3}$ in the box
+   $[1, \lfloor X / g \rfloor] \times [1, c]$, where $a = n g^{-2}$ is a unit. The map is
+   injective, because $x_1$ and $y_1$ determine $x_2$. This box is too small to complete the
+   sum. But if $(x, y)$ and $(x', y')$ are solutions, then $(x x', y y')$ is a solution of
+   $u^2 v^3 \equiv a^2 \pmod{m^3}$ in the squared box
+   $[1, \lfloor X / g \rfloor^2] \times [1, c^2]$. So $F^2$ is at most a divisor bound times
+   the count in the squared box. Since $c^2 \ge m^2$, Step 4 with $m$ in place of $c$ bounds
+   that count by $\ll d(m) (\lfloor X / g \rfloor^2 c^2 / m^3 + c^2 / m^{1/2})$. Since
+   $c \le 30 g m$, the first term is at most $900 X^2 / m$. So
+   $F^2 \ll n^{\varepsilon} (X^2 / m + c^2 / m^{1/2})$.
 4. **Finite Fourier completion on `ZMod (c ^ 3)`.** Let $c$ be squarefree and coprime to $30$,
    and let $a$ be a unit modulo $c^3$. The box $[1, Y_1] \times [1, Y_2]$ contains at most
    $4 c^{3/2} \sum_{e \mid c} e^{-3/2} (2 Y_1 e / c^3 + 1)(2 Y_2 e / c^2 + 1)$ solutions of
    $x^2 y^3 \equiv a \pmod{c^3}$. This is
    $\ll d(c) (Y_1 Y_2 / c^3 + Y_1 / c^{3/2} + Y_2 / c^{1/2} + c^{3/2})$. The solutions
-   modulo $c^3$ are the pairs $(t^3 a^{-1}, a t^{-2})$ for the units $t$. The proof majorizes
-   the box by Fejér kernels, expands them in additive characters and averages over
-   $t \mapsto t (1 + c s)$. Since $c^3 = 0$ in `ZMod (c ^ 3)`, the phase is quadratic in $s$.
-   The resulting Gauss sums are bounded by differencing.
+   modulo $c^3$ are the pairs $(u, v) = (t^3 a^{-1}, a t^{-2})$ for the units $t$. The proof
+   majorizes the box by Fejér kernels on $[0, 2 Y_1)$ and $[0, 2 Y_2)$, expands them in
+   additive characters $\psi$ and averages over $t \mapsto t (1 + c s)$. Since $c^3 = 0$ in
+   `ZMod (c ^ 3)`, the phase is quadratic in $s$. This bounds $c^9 Y_1 Y_2$ times the count by
+   the sum, over the units $t$ and the frequencies $(h, k)$, of $W_1(h) W_2(k) |G|$. Here
+   $W_i(h) = |\sum_{0 \le j < 2 Y_i} \psi(h j)|^2 \ge 0$ are the Fejér weights, and $G$ is a
+   Gauss sum in $s$.
+
+   Let $e = \gcd(h u + k v, c)$. Differencing gives $|G| \le (c^5 e)^{1/2}$. The quadratic
+   coefficient $-3 c^2 (h u + k v)$ of the phase vanishes when multiplied by $c / e$. So
+   shifting $s$ by multiples of $c / e$ shows that $G = 0$ unless $c e \mid 3 h u - 2 k v$.
+   Then $e$ divides $2 (h u + k v) + (3 h u - 2 k v) = 5 h u$. Since $5 u$ is a unit,
+   $e \mid h$. The weights $W_1(h)$ over the multiples $h$ of $e$ sum to at most
+   $2 Y_1 (2 Y_1 + c^3 / e)$. For each such $h$, the $k$ with $c e \mid 3 h u - 2 k v$ form one
+   class modulo $c e$, because $2 v$ is a unit. Their weights $W_2(k)$ sum to at most
+   $2 Y_2 (2 Y_2 + c^2 / e)$. So each $t$ contributes at most
+   $\sum_{e \mid c} (c^5 e)^{1/2} \cdot 2 Y_1 (2 Y_1 + c^3 / e) \cdot 2 Y_2 (2 Y_2 + c^2 / e)$.
+   Summing over the at most $c^3$ units $t$ and dividing by $c^9 Y_1 Y_2$ gives the bound
+   above. The two weighted sums give its factors $2 Y_1 e / c^3 + 1$ and $2 Y_2 e / c^2 + 1$.
 
 **Assembly.** By Steps 3 and 4, the surface $y_2 = c$ carries
 $\ll n^{\varepsilon} (X / m^{1/2} + c / m^{1/4})$ primitive solutions. The sum over

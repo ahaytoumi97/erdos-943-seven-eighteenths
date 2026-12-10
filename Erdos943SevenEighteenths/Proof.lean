@@ -63,10 +63,12 @@ least one solution (`sumRep_le_of_card_activePairs_le`).
    outside the box $B_0 < y_1, y_2 \le B$ (`card_activePairs_sdiff_Ioc_le`,
    `card_largeReps_le_two_mul_sqrt`).
 2. **The primitive divisor reduction.** A pair is active for $n$ iff it is $(g y_1', g y_2')$
-   for a primitive pair $(y_1', y_2')$ of $n / (d^2 g^3)$. Primitive means that
+   for some $d > 0$, some $g$ and some primitive pair $(y_1', y_2')$ of $n / (d^2 g^3)$, where
+   $d^2 g^3 \mid n$ and $g$ is squarefree and coprime to $y_1' y_2'$. Primitive means that
    $\gcd(y_1', y_2') = 1$ and that there is a solution with $\gcd(x_1', x_2') = 1$
-   (`mem_activePairs_iff_exists_primitive`). There are at most $d(n)^2$ pairs $(d, g)$. So a
-   bound $\ll m^{\theta}$ for the primitive pairs gives $\ll_\varepsilon n^{\theta + \varepsilon}$
+   (`mem_activePairs_iff_exists_primitive`). The count uses only the forward direction. Since
+   $d$ and $g$ divide $n$, there are at most $d(n)^2$ pairs $(d, g)$. So a bound
+   $\ll m^{\theta}$ for the primitive pairs gives $\ll_\varepsilon n^{\theta + \varepsilon}$
    active pairs (`card_activePairs_le_of_card_primitiveActivePairs_le`).
 3. **The product trick.** A primitive pair in the box with $y_1 \le y_2 = c$ gives a primitive
    solution on the surface $y_2 = c$ with $x_1, x_2 \le X = n^{1/4}$ and $y_1 \le c$
